@@ -1,0 +1,23 @@
+﻿PASS: Register
+PASS: Login
+PASS: Get Turfs
+PASS: Get Slots
+PASS: Create Booking
+FAIL: Get Booking Details: Got HTML instead of JSON. Status: 500
+FAIL: AI Matchmaking: Got HTML. Status: 404
+PASS: Get AI Recommendations
+PASS: Send Invite
+PASS: Start Poll
+PASS: Vote Poll
+PASS: Close Poll
+PASS: Finalize Booking
+FAIL: Verify Finalized: Got HTML
+PASS: AI Service Health
+
+========================================
+RESULTS: 12/15 passed, 3 failed
+
+Failed:
+  - Get Booking Details: Got HTML instead of JSON. Status: 500
+  - AI Matchmaking: Got HTML. Status: 404
+  - Verify Finalized: Got HTML

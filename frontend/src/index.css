@@ -1,5 +1,131 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-html, body, #root { height: 100%; }
+@theme {
+  /* Turf Green palette */
+  --color-turf-50: #f0fdf4;
+  --color-turf-100: #dcfce7;
+  --color-turf-200: #bbf7d0;
+  --color-turf-300: #86efac;
+  --color-turf-400: #4ade80;
+  --color-turf-500: #22c55e;
+  --color-turf-600: #16a34a;
+  --color-turf-700: #15803d;
+  --color-turf-800: #166534;
+  --color-turf-900: #14532d;
+
+  /* Obsidian dark palette */
+  --color-obsidian-50: #f6f6f6;
+  --color-obsidian-100: #e7e7e7;
+  --color-obsidian-200: #d1d1d1;
+  --color-obsidian-700: #4f4f4f;
+  --color-obsidian-800: #454545;
+  --color-obsidian-900: #3d3d3d;
+  --color-obsidian-950: #1a1a1a;
+
+  /* Neo-Brutalism Palette (Yellow & Black) */
+  --color-neo-yellow: #fde047;
+  --color-neo-yellow-dark: #facc15;
+  --color-neo-black: #000000;
+  --color-neo-bg: #ffffff;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Custom animations */
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-neo-pop: neo-pop 0.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes neo-pop {
+  0% { transform: translate(0, 0); shadow: 4px 4px 0px 0px #000; }
+  100% { transform: translate(2px, 2px); shadow: 2px 2px 0px 0px #000; }
+}
+
+/* Global resets and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Neo-Brutalist Grid Background */
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Neo-Brutalism Utilities */
+@utility neo-border {
+  border: 3px solid #000;
+}
+
+@utility neo-shadow {
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+@utility neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.neo-button {
+  @apply neo-border neo-shadow px-6 py-3 font-black uppercase transition-all cursor-pointer;
+  &:active {
+    @apply translate-x-[2px] translate-y-[2px];
+    box-shadow: 2px 2px 0px 0px #000;
+  }
+}
+
+.neo-card {
+  @apply bg-white neo-border neo-shadow p-6 transition-all;
+}
+
+.neo-accent-bg {
+  @apply bg-neo-yellow;
+}
+
+.glass {
+  background: white;
+  @apply neo-border neo-shadow;
+}
+
+/* Turf gradient - Updated for Neo */
+.turf-gradient {
+  background: #fde047; /* Neo Yellow default */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #fde047; border: 2px solid #000; }
+::-webkit-scrollbar-thumb:hover { background: #facc15; }
+
+/* Line clamp utilities */
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Animate pulse slow */
+.animate-pulse-slow {
+  animation: var(--animate-pulse-slow);
+}
